@@ -4,7 +4,7 @@ An enterprise-grade, multi-agent AI dashboard designed for payment gateways and 
 
 CommerceOS autonomously monitors transaction telemetry, detects revenue-leaking anomalies, uses a **LangGraph** multi-agent workflow to diagnose root causes, and deploys intelligent routing configurations to recover lost revenue.
 
-![CommerceOS Dashboard](docs/dashboard-screenshot.png) *(Note: Add your actual screenshot here!)*
+![CommerceOS Dashboard](docs/dashboard-screenshot.png.png) *(Note: Add your actual screenshot here!)*
 
 ---
 
