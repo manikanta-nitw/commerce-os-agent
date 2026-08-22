@@ -43,7 +43,7 @@ In the current deployment scenario:
 * **Agentic Intervention:** Autonomous Smart-Routing to secondary gateway.
 * **Projected Recovery:** +12% checkout completion (₹1.65L recovered).
 
-![Execution Trace Drawer](docs/drawer-screenshot.png) *(Note: Add your trace drawer screenshot here!)*
+![Execution Trace Drawer](docs/drawer-screenshot.png.png) *(Note: Add your trace drawer screenshot here!)*
 
 ---
 
