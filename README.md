@@ -1,53 +1,24 @@
-![CommerceOS · LangGraph · Routing · Simulation](./docs/portfolio-cover.svg)
+# CommerceOS · Mobile UPI incident review
 
-# CommerceOS · Payment routing simulation
+> **Simulation** · All figures below describe a modelled payment incident. Recovery is a projection.
 
-**How does a payment anomaly become a routing decision?**
+| Observed in the scenario | Estimated exposure | Proposed response |
+|---|---|---|
+| 84.6% drop in mobile UPI success | ₹10.61 lakh at risk | Route the affected traffic to a secondary gateway |
 
-Follow a simulated incident through detection, diagnosis and a proposed route change. The dashboard figures describe the simulation.
+## Follow the LangGraph run
 
-[Manikanta Mommileti](https://github.com/manikanta-nitw)  ·  [Project directory](https://github.com/manikanta-nitw#project-directory)
+```mermaid
+flowchart TD
+ A[Payment telemetry] --> B[Detect anomaly]
+ B --> C[Compare device, method and gateway]
+ C --> D[Propose a routing change]
+ D --> E[Estimate recovery]
+ C --> F[Review the execution trace]
+ D --> F
+```
 
----
-
-## The Core Problem & Solution
-Payment gateways process millions of transactions. When a specific banking node fails (e.g., Mobile UPI timeouts), it takes human engineers hours to isolate the cohort, analyze the logs, and push a routing fix. 
-
-**Workflow in the simulation:**
-1. **Detects** the statistical anomaly in real-time.
-2. **Diagnoses** the specific failing cohort (Device + Payment Method + Gateway).
-3. **Executes** a hot-fix (Smart-Routing) to recover revenue instantly.
-
----
-
-## Agentic Architecture (LangGraph)
-The backend does not rely on simple LLM wrappers. It utilizes a **LangGraph StateGraph** to orchestrate a specialized 3-node agentic workflow:
-
-1. **`AnomalyDetector_Node`**: Scans PostgreSQL/telemetry data to flag $ value at risk.
-2. **`RootCause_Node`**: Evaluates multi-dimensional cohorts to isolate the exact failure signature (e.g., *Bank A API latency exceeding 5000ms*).
-3. **`Strategy_Node`**: Formulates a structured JSON intervention matrix and calculates expected recovered yield.
-
----
-
-## Enterprise Engineering Standards
-This project was built with strict adherence to production-grade engineering practices:
-
-* **Defensive Programming & Fallbacks:** Built-in resilience against LLM provider outages. If the OpenAI API returns a `429 Quota Exceeded` or `500 Server Error`, the FastAPI backend elegantly intercepts the crash and serves a cached enterprise state, ensuring the React UI **never goes offline**.
-* **Auditability & Trust:** AI "Black boxes" are dangerous in fintech. The UI features a real-time **System Audit Trail** and an expandable **LangGraph Execution Trace Drawer** so engineers can inspect the exact SQL queries and reasoning the AI used.
-* **Modern Tooling:** Zero-config **Tailwind CSS v4** native integration via Vite, bypassing legacy PostCSS dependency bugs for lightning-fast HMR. Strict Enterprise Zinc/Slate color palette (no "AI glows" or gimmicks).
-
----
-
-## Simulated Results & Impact
-In the current deployment scenario:
-* **Incident:** 84.6% drop in Mobile UPI success rates.
-* **Revenue at Risk:** ₹10.61L
-* **Agentic Intervention:** Autonomous Smart-Routing to secondary gateway.
-* **Projected Recovery:** +12% checkout completion (₹1.65L recovered).
-
-![Execution Trace Drawer](docs/drawer-screenshot.png.png) *(Note: Add your trace drawer screenshot here!)*
-
----
+The example projects a 12% increase in checkout completion and ₹1.65 lakh in recovered value. The execution trace connects the affected cohort to the proposed route. If the model provider is unavailable, the UI can display cached state, which may be stale.
 
 ## Tech Stack
 **Frontend:**
@@ -83,3 +54,7 @@ cd frontend
 npm install
 npm run dev
 ```
+
+---
+
+[Manikanta Mommileti](https://github.com/manikanta-nitw) · [Project directory](https://github.com/manikanta-nitw#project-directory)
