@@ -1,24 +1,26 @@
-# ⚡ CommerceOS: Agentic Revenue Intelligence
+![CommerceOS · LangGraph · Routing · Simulation](./docs/portfolio-cover.svg)
 
-An enterprise-grade, multi-agent AI dashboard designed for payment gateways and high-volume commerce platforms. 
+# CommerceOS · Payment routing simulation
 
-CommerceOS autonomously monitors transaction telemetry, detects revenue-leaking anomalies, uses a **LangGraph** multi-agent workflow to diagnose root causes, and deploys intelligent routing configurations to recover lost revenue.
+**How does a payment anomaly become a routing decision?**
 
-![CommerceOS Dashboard](docs/dashboard-screenshot.png.png) *(Note: Add your actual screenshot here!)*
+Follow a simulated incident through detection, diagnosis and a proposed route change. The dashboard figures describe the simulation.
+
+[Manikanta Mommileti](https://github.com/manikanta-nitw)  ·  [Project directory](https://github.com/manikanta-nitw#project-directory)
 
 ---
 
-## 🎯 The Core Problem & Solution
+## The Core Problem & Solution
 Payment gateways process millions of transactions. When a specific banking node fails (e.g., Mobile UPI timeouts), it takes human engineers hours to isolate the cohort, analyze the logs, and push a routing fix. 
 
-**CommerceOS automates this entirely:**
+**Workflow in the simulation:**
 1. **Detects** the statistical anomaly in real-time.
 2. **Diagnoses** the specific failing cohort (Device + Payment Method + Gateway).
 3. **Executes** a hot-fix (Smart-Routing) to recover revenue instantly.
 
 ---
 
-## 🧠 Agentic Architecture (LangGraph)
+## Agentic Architecture (LangGraph)
 The backend does not rely on simple LLM wrappers. It utilizes a **LangGraph StateGraph** to orchestrate a specialized 3-node agentic workflow:
 
 1. **`AnomalyDetector_Node`**: Scans PostgreSQL/telemetry data to flag $ value at risk.
@@ -27,7 +29,7 @@ The backend does not rely on simple LLM wrappers. It utilizes a **LangGraph Stat
 
 ---
 
-## 🛡️ Enterprise Engineering Standards
+## Enterprise Engineering Standards
 This project was built with strict adherence to production-grade engineering practices:
 
 * **Defensive Programming & Fallbacks:** Built-in resilience against LLM provider outages. If the OpenAI API returns a `429 Quota Exceeded` or `500 Server Error`, the FastAPI backend elegantly intercepts the crash and serves a cached enterprise state, ensuring the React UI **never goes offline**.
@@ -36,7 +38,7 @@ This project was built with strict adherence to production-grade engineering pra
 
 ---
 
-## 📊 Simulated Results & Impact
+## Simulated Results & Impact
 In the current deployment scenario:
 * **Incident:** 84.6% drop in Mobile UPI success rates.
 * **Revenue at Risk:** ₹10.61L
@@ -47,7 +49,7 @@ In the current deployment scenario:
 
 ---
 
-## 💻 Tech Stack
+## Tech Stack
 **Frontend:**
 * React 18 + Vite
 * Tailwind CSS v4 (Native Integration)
@@ -62,13 +64,22 @@ In the current deployment scenario:
 
 ---
 
-## 🚀 Quick Start Guide
+## Quick Start Guide
 
 ### 1. Backend Setup
 Navigate to the backend directory, install dependencies, and start the API:
 ```bash
 cd backend
 python -m venv venv
-source venv/Scripts/activate  # Or `venv/bin/activate` on Mac/Linux
+source venv/bin/activate  # PowerShell users can run .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 uvicorn app.main:app --reload
+```
+
+In a second terminal from the repository root, start the Vite client.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
